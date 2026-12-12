@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~claire.math~ // Muted 2000s Edition &amp; Hyperbolicitea</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    /* Tailwind theme configuration: muted sage/olive/moss greens + soft apricot/terracotta oranges on warm parchment */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            limey2k: '#8fa974',
+            limebright: '#a9bf8f',
+            moss: '#4a6643',
+            mossdark: '#31452c',
+            tangerine: '#d47c45',
+            ambery2k: '#e8b382',
+            cream: '#f6f3ea',
+            creamwarm: '#fbf8f1',
+            ink: '#253022'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Verdana', 'Arial', 'sans-serif'],
+            mono: ['"Space Mono"', 'Courier New', 'monospace'],
+            pixel: ['"Silkscreen"', '"Space Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Muted early-2000s woven garden/oatmeal tile background */
+    body {
+      background-color: #3c5236;
+      background-image:
+        linear-gradient(45deg, rgba(143, 169, 116, 0.14) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(212, 124, 69, 0.11) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(169, 191, 143, 0.1) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(232, 179, 130, 0.1) 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+      color: #253022;
+      overflow-x: hidden;
+    }
+
+    /* Gentle, non-glaring 2000s raised and sunken borders */
+    .y2k-outset {
+      border-top: 1.5px solid #c5d6b2;
+      border-left: 1.5px solid #c5d6b2;
+      border-right: 1.5px solid #31452c;
+      border-bottom: 1.5px solid #31452c;
+      box-shadow: 2px 2px 0px rgba(37, 48, 34, 0.24);
+    }
+
+    .y2k-orange-outset {
+      border-top: 1.5px solid #f4d3b3;
+      border-left: 1.5px solid #f4d3b3;
+      border-right: 1.5px solid #965228;
+      border-bottom: 1.5px solid #965228;
+      box-shadow: 2px 2px 0px rgba(37, 48, 34, 0.22);
+    }
+
+    .y2k-inset {
+      border-top: 1.5px solid #8a9c7c;
+      border-left: 1.5px solid #8a9c7c;
+      border-right: 1.5px solid #fffdf9;
+      border-bottom: 1.5px solid #fffdf9;
+    }
+
+    .y2k-titlebar {
+      background: linear-gradient(90deg, #3c5735 0%, #6f8f5c 58%, #c97b49 100%);
+    }
+
+    .y2k-orange-bar {
+      background: linear-gradient(90deg, #b86635 0%, #d47c45 55%, #e8b382 100%);
+    }
+
+    /* Nav button styling with tactile press feel */
+    .y2k-nav-link {
+      transition: transform 110ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .y2k-nav-link:active {
+      transform: translate(1px, 1px);
+    }
+
+    .y2k-nav-link.is-active {
+      background: linear-gradient(90deg, #e8b382 0%, #f3cca4 100%);
+      color: #253022;
+      border-top: 1.5px solid #fff8ef;
+      border-left: 1.5px solid #fff8ef;
+      border-right: 1.5px solid #8c4c24;
+      border-bottom: 1.5px solid #8c4c24;
+      font-weight: 700;
+    }
+
+    .scrap-note {
+      background-color: #fbf8f1;
+      border: 1px dashed #6f8f5c;
+      box-shadow: 3px 3px 0px rgba(212, 124, 69, 0.22);
+    }
+
+    /* Gentle blink/pulse accent for classic 2000s online badge */
+    @keyframes retroPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .retro-blink {
+      animation: retroPulse 1.8s infinite;
+    }
+
+    /* Subtle ticker scroll for silly 2000s news strip */
+    @keyframes tickerDrift {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: tickerDrift 28s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .retro-blink {
+        animation: none;
+      }
+    }
+
+    /* Custom subtle scrollbar for desktop */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #31452c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8fa974;
+      border: 2px solid #31452c;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d47c45;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-3 px-2 sm:py-6 sm:px-4 font-sans antialiased">
+
+  <!-- Outer Editorial 2000s Frame -->
+  <div class="max-w-6xl mx-auto bg-cream y2k-outset rounded-none overflow-hidden">
+
+    <!-- Simplified Header: Scrolling bar led by CERTIFIED CHALK SMUDGED + Masthead without status or ~CLAIRE.MATH.2002~ -->
+    <header class="bg-[#e5ebd9] border-b border-moss/60">
+      <div class="py-1.5 overflow-hidden text-[11px] font-mono text-moss font-semibold">
+        <div class="ticker-track">
+          <span class="mx-4">✿ CERTIFIED CHALK SMUDGED &bull; Local geometer claims a geodesic looked at her funny ✿</span>
+          <span class="mx-4">🍵 HYPERBOLICITEA ALERT &bull; Kettle whistling at negative curvature ✿</span>
+          <span class="mx-4">✏️ SNACK &amp; NAP POLICY &bull; Chalk dust on sleeve counts as academic prestige ✿</span>
+          <span class="mx-4">✿ CERTIFIED CHALK SMUDGED &bull; Local geometer claims a geodesic looked at her funny ✿</span>
+          <span class="mx-4">🍵 HYPERBOLICITEA ALERT &bull; Kettle whistling at negative curvature ✿</span>
+          <span class="mx-4">✏️ SNACK &amp; NAP POLICY &bull; Chalk dust on sleeve counts as academic prestige ✿</span>
+        </div>
+      </div>
+
+      <div class="bg-creamwarm border-t border-moss/40 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="space-y-1">
+          <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight flex flex-wrap items-baseline gap-2">
+            <span>Dr. Claire Bennett</span>
+            <span class="font-mono text-xs sm:text-sm font-normal text-tangerine">
+              // hyperbolic shapes &amp; suspiciously round tea mugs
+            </span>
+          </h1>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <a
+            href="#hyperbolicitea"
+            data-route="hyperbolicitea"
+            class="y2k-nav-link y2k-orange-outset bg-ambery2k/65 hover:bg-tangerine hover:text-creamwarm text-ink font-mono text-xs font-bold px-3 py-1.5 inline-flex items-center gap-1.5 shrink-0"
+          >
+            <span>🍵</span>
+            <span>HYPERBOLICITEA &raquo;</span>
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="sidebar-nav"
+            class="md:hidden bg-ambery2k hover:bg-tangerine text-ink font-pixel text-xs px-2.5 py-1.5 border border-ink cursor-pointer"
+          >
+            MENU [+]
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Layout: Left Navigation Sidebar + Primary Page Viewport -->
+    <div class="grid grid-cols-1 md:grid-cols-12 min-h-[640px]">
+
+      <!-- Left Navigation Sidebar (no visitor counter) -->
+      <aside
+        id="sidebar-nav"
+        class="hidden md:block md:col-span-4 lg:col-span-3 bg-[#ebefe3] border-b md:border-b-0 md:border-r border-moss/50 p-3 sm:p-4 space-y-4"
+      >
+        <nav aria-label="Main site pages" class="bg-cream y2k-outset p-2.5">
+          <div class="bg-moss text-creamwarm px-2.5 py-1.5 font-pixel text-xs mb-2 flex items-center justify-between">
+            <span>:: DIRECTORY ::</span>
+            <span>6 PGS</span>
+          </div>
+          <ul class="space-y-1.5 text-sm font-mono">
+            <li>
+              <a
+                href="#about"
+                data-route="about"
+                class="y2k-nav-link block px-3 py-2 bg-limey2k/25 hover:bg-limey2k/45 text-ink border border-moss/40"
+              >
+                01. about()
+              </a>
+            </li>
+            <li>
+              <a
+                href="#research"
+                data-route="research"
+                class="y2k-nav-link block px-3 py-2 bg-limey2k/25 hover:bg-limey2k/45 text-ink border border-moss/40"
+              >
+                02. research/
+              </a>
+            </li>
+            <li>
+              <a
+                href="#teaching"
+                data-route="teaching"
+                class="y2k-nav-link block px-3 py-2 bg-limey2k/25 hover:bg-limey2k/45 text-ink border border-moss/40"
+              >
+                03. teaching.txt
+              </a>
+            </li>
+            <li>
+              <a
+                href="#math-activities"
+                data-route="math-activities"
+                class="y2k-nav-link block px-3 py-2 bg-limey2k/25 hover:bg-limey2k/45 text-ink border border-moss/40"
+              >
+                04. math_activities/
+              </a>
+            </li>
+            <li>
+              <a
+                href="#hyperbolicitea"
+                data-route="hyperbolicitea"
+                class="y2k-nav-link block px-3 py-2 bg-ambery2k/35 hover:bg-ambery2k/60 text-ink border border-tangerine/60"
+              >
+                05. hyperbolicitea~
+              </a>
+            </li>
+            <li>
+              <a
+                href="#whimsy"
+                data-route="whimsy"
+                class="y2k-nav-link block px-3 py-2 bg-limey2k/25 hover:bg-limey2k/45 text-ink border border-moss/40"
+              >
+                06. whimsy! ✿
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="scrap-note p-3 space-y-1.5 text-xs font-mono">
+          <div class="font-pixel text-[11px] text-tangerine">:: MARGIN SCRIBBLE ::</div>
+          <p class="text-ink leading-relaxed">
+            <strong>Pot:</strong> Roasted Oolong &amp; Ginger<br />
+            <strong>Curvature:</strong> K &equiv; &minus;1<br />
+            <strong>Mood:</strong> Geodesics &amp; snacks
+          </p>
+          <p class="text-[11px] text-moss font-semibold pt-1 border-t border-moss/30">
+            Swap any <code class="bg-cream px-1 border border-moss/30">USER EDIT</code> block to customize!
+          </p>
+        </div>
+      </aside>
+
+      <!-- Primary Content Stage -->
+      <main class="md:col-span-8 lg:col-span-9 p-4 sm:p-6 bg-cream">
+
+        <!-- Active View Breadcrumb / Header Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-5 border-b border-dashed border-moss/50 font-mono text-xs">
+          <div class="flex items-center gap-1.5 text-moss font-bold">
+            <span>PATH:</span>
+            <span id="breadcrumb-path" class="bg-limey2k/25 text-ink px-2 py-0.5 border border-moss/40">~/about</span>
+          </div>
+          <div class="text-ink/75 italic">
+            Now with 40% fewer neon eyeballs &amp; 100% more tea
+          </div>
+        </div>
+
+        <!-- Feedback Banner (replaces any browser alert/confirm) -->
+        <div id="status-banner" class="hidden mb-4 p-3 bg-ambery2k/30 border border-tangerine text-ink font-mono text-xs flex items-center justify-between gap-2">
+          <span id="status-banner-text"></span>
+          <button type="button" id="dismiss-banner" class="font-pixel text-[10px] px-2 py-0.5 bg-cream border border-ink cursor-pointer">
+            [X]
+          </button>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 1: ABOUT (#about)                                                -->
+        <!-- ===================================================================== -->
+        <section id="page-about" class="page-view space-y-6" aria-labelledby="heading-about">
+          <div class="space-y-5">
+
+            <!-- 1) Photo Card -->
+            <!-- USER EDIT: Replace the placeholder image URL below with your own portrait photo -->
+            <div class="bg-creamwarm y2k-outset p-3.5">
+              <div class="bg-moss text-creamwarm font-pixel text-[11px] px-2.5 py-1 mb-2.5 flex justify-between">
+                <span>SELFIE_MAYBE.JPG</span>
+                <span>[SMILE!]</span>
+              </div>
+              <div class="y2k-inset bg-[#e9efe0] p-1.5">
+                <img
+                  src="https://placehold.co/640x360/8fa974/253022?text=PUT+YOUR+FACE+HERE%0A(Swap+src+in+HTML)"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/e8b382/253022?text=Backup+Face';"
+                  alt="Portrait placeholder for Dr. Claire Bennett — replace with your personal photo"
+                  class="w-full h-auto object-cover border border-moss/60"
+                />
+              </div>
+              <p class="mt-2 text-[11px] font-mono text-ink/80 leading-snug">
+                <strong>Photo swap:</strong> Replace the <code class="bg-limey2k/25 px-1">src</code> URL in <code class="bg-limey2k/25 px-1">#page-about</code> with a photo of you looking wise (or holding a snack).
+              </p>
+            </div>
+
+            <!-- 2) About Me Card -->
+            <div class="bg-creamwarm y2k-outset p-4 sm:p-5 space-y-3">
+              <h2 id="heading-about" class="text-xl sm:text-2xl font-bold text-moss border-b border-limey2k pb-1.5">
+                About Me (and My Imaginary Friends in Geometry)
+              </h2>
+              <!-- USER EDIT: Customize your bio paragraphs below -->
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                Greetings, internet traveler! I am a mathematician studying <strong>hyperbolic geometry</strong>, <strong>low-dimensional topology</strong>, and <strong>geometric group theory</strong>—which is a fancy way of saying I think about floppy-looking curved surfaces, wild groups of symmetries, and why triangles refuse to add up to 180 degrees.
+              </p>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                When I am not drawing potato-shaped surfaces on a chalkboard, I host the <strong>Hyperbolicitea</strong> seminar and wander over to the <a href="#whimsy" data-route="whimsy" class="text-tangerine font-semibold underline decoration-2 underline-offset-2 hover:text-moss">Whimsy!</a> page whenever serious math starts taking itself too seriously.
+              </p>
+            </div>
+
+            <!-- 3) Contact Information Card -->
+            <div class="bg-[#ebefe3] y2k-outset p-4 sm:p-5 space-y-3">
+              <h3 class="text-base sm:text-lg font-bold text-ink font-mono border-b border-tangerine pb-1.5">
+                :: Carrier Pigeon &amp; Email ::
+              </h3>
+
+              <!-- USER EDIT: Replace with your real email, office, and department -->
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="bg-cream y2k-inset p-3">
+                  <dt class="font-mono text-xs uppercase text-moss font-bold">Electronic Mail</dt>
+                  <dd id="user-email" class="font-mono text-ink mt-0.5 break-all">c.bennett [at] math-portal.edu</dd>
+                </div>
+                <div class="bg-cream y2k-inset p-3">
+                  <dt class="font-mono text-xs uppercase text-moss font-bold">Desk &amp; Dept</dt>
+                  <dd class="text-ink mt-0.5">Gauss Hall, Room 412 (near the kettle)<br /><span class="text-xs text-ink/75">Department of Mathematics</span></dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- 4) CV Download / Link Card -->
+            <div class="bg-ambery2k/25 y2k-orange-outset p-4 sm:p-5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-pixel text-xs sm:text-sm text-ink flex items-center gap-1.5">
+                  <span>📄</span>
+                  <span>OFFICIAL PAPERWORK (CV)</span>
+                </h3>
+                <span class="font-mono text-[11px] bg-cream px-2 py-0.5 border border-tangerine/60 text-tangerine font-bold">
+                  PDF / ACADEMIC CV
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
+                <!-- USER EDIT: Link your actual CV PDF (e.g., href="assets/Claire_Bennett_CV.pdf") -->
+                Proof that I really do attend meetings, write papers, and put Greek letters on syllabi on purpose.
+              </p>
+              <div class="pt-1">
+                <a
+                  href="#cv-placeholder"
+                  id="cv-download-link"
+                  class="y2k-outset bg-limey2k/75 hover:bg-limebright text-ink font-mono text-xs font-bold px-3 py-2 inline-flex items-center gap-1.5"
+                >
+                  <span>&darr; Grab CV (PDF)</span>
+                </a>
+              </div>
+              <p class="text-[11px] font-mono text-moss">
+                Point <code class="bg-cream px-1 border border-moss/30">#cv-download-link</code> <code class="bg-cream px-1 border border-moss/30">href</code> to your PDF file.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 2: RESEARCH (#research)                                          -->
+        <!-- ===================================================================== -->
+        <section id="page-research" class="page-view hidden space-y-6" aria-labelledby="heading-research">
+          <!-- Research Interests Overview -->
+          <div class="bg-creamwarm y2k-outset p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-limey2k pb-2">
+              <h2 id="heading-research" class="text-xl sm:text-2xl font-bold text-moss">Research Interests (Serious-ish)</h2>
+              <span class="font-mono text-xs bg-limey2k/25 px-2.5 py-1 border border-moss/60 text-ink font-bold">
+                MSC: 57K / 20F67 / 53C
+              </span>
+            </div>
+
+            <!-- USER EDIT: Write your research interests overview here -->
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              I study negatively curved spaces, surfaces that keep going and going like an enthusiastic hedge maze, and groups acting geometrically on hyperbolic spaces. Mostly I ask: if you only know tiny local facts about a shape or a group, what big global weirdness is guaranteed to show up?
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+              <div class="bg-cream y2k-inset p-3.5 space-y-1.5">
+                <div class="font-pixel text-xs text-moss">01 // HYPERBOLIC SURFACES</div>
+                <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
+                  Closed geodesics, pants decompositions, and how infinite-type surfaces stretch out without running out of room.
+                </p>
+              </div>
+              <div class="bg-cream y2k-inset p-3.5 space-y-1.5">
+                <div class="font-pixel text-xs text-tangerine">02 // GEOMETRIC GROUP THEORY</div>
+                <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
+                  Quasi-isometries, squinting from far away, and curve complexes that behave like polite hyperbolic cousins.
+                </p>
+              </div>
+              <div class="bg-cream y2k-inset p-3.5 space-y-1.5">
+                <div class="font-pixel text-xs text-moss">03 // LOW-DIM TOPOLOGY</div>
+                <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
+                  3-manifolds, laminations, and turning tangled pictures into theorems that survive peer review.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publications Section -->
+          <div class="bg-[#ebefe3] y2k-outset p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-tangerine pb-2">
+              <h3 class="text-lg sm:text-xl font-bold text-ink font-mono">:: Publications &amp; Preprints ::</h3>
+
+              <!-- Filter buttons for publications -->
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs" role="group" aria-label="Filter publications by type">
+                <button type="button" data-pub-filter="all" class="pub-filter-btn px-2.5 py-1 bg-ambery2k/75 text-ink font-bold border border-ink/60 cursor-pointer">
+                  All (4)
+                </button>
+                <button type="button" data-pub-filter="journal" class="pub-filter-btn px-2.5 py-1 bg-cream hover:bg-ambery2k/35 text-ink border border-moss/60 cursor-pointer">
+                  Journal
+                </button>
+                <button type="button" data-pub-filter="preprint" class="pub-filter-btn px-2.5 py-1 bg-cream hover:bg-ambery2k/35 text-ink border border-moss/60 cursor-pointer">
+                  Preprint
+                </button>
+              </div>
+            </div>
+
+            <!-- USER EDIT: Update, add, or remove publication items below -->
+            <ol id="publications-list" class="space-y-3">
+              <li data-pub-type="journal" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-limey2k/30 text-moss px-2 py-0.5 border border-moss/40">
+                    2026 &bull; JOURNAL ARTICLE
+                  </span>
+                  <span class="font-mono text-xs text-tangerine font-semibold">arXiv:2504.01234</span>
+                </div>
+                <h4 class="font-bold text-base text-ink">
+                  Geodesic Pair-of-Pants Bounds on Infinite-Type Hyperbolic Surfaces
+                </h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  <strong>Claire Bennett</strong> and Jordan Patel. <em>Journal of Topology &amp; Geometry</em>, Vol. 19 (2026), pp. 112&ndash;148.
+                </p>
+                <div class="pt-1 flex flex-wrap gap-2 font-mono text-xs">
+                  <a href="#pub-1-abstract" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Abstract / Notes]</a>
+                  <a href="#pub-1-arxiv" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[arXiv Link]</a>
+                </div>
+              </li>
+
+              <li data-pub-type="preprint" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-ambery2k/35 text-ink px-2 py-0.5 border border-tangerine/60">
+                    2026 &bull; PREPRINT
+                  </span>
+                  <span class="font-mono text-xs text-tangerine font-semibold">arXiv:2601.08910</span>
+                </div>
+                <h4 class="font-bold text-base text-ink">
+                  Coarse Geometry of Curve Complexes with Marked Boundary Components
+                </h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  <strong>Claire Bennett</strong>, Samira Haddad, and Tomas Lindqvist. <em>Submitted</em> (2026).
+                </p>
+                <div class="pt-1 flex flex-wrap gap-2 font-mono text-xs">
+                  <a href="#pub-2-abstract" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Abstract / Notes]</a>
+                  <a href="#pub-2-arxiv" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[arXiv Link]</a>
+                </div>
+              </li>
+
+              <li data-pub-type="journal" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-limey2k/30 text-moss px-2 py-0.5 border border-moss/40">
+                    2024 &bull; JOURNAL ARTICLE
+                  </span>
+                  <span class="font-mono text-xs text-tangerine font-semibold">arXiv:2308.05521</span>
+                </div>
+                <h4 class="font-bold text-base text-ink">
+                  Systoles and Tiling Rigidity in Negatively Curved Orbifolds
+                </h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  <strong>Claire Bennett</strong>. <em>Geometriae Dedicata</em>, Vol. 218 (2024), Article 44.
+                </p>
+                <div class="pt-1 flex flex-wrap gap-2 font-mono text-xs">
+                  <a href="#pub-3-abstract" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Abstract / Notes]</a>
+                  <a href="#pub-3-journal" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[Publisher Link]</a>
+                </div>
+              </li>
+
+              <li data-pub-type="journal" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-limey2k/30 text-moss px-2 py-0.5 border border-moss/40">
+                    2022 &bull; JOURNAL ARTICLE
+                  </span>
+                  <span class="font-mono text-xs text-tangerine font-semibold">arXiv:2111.03099</span>
+                </div>
+                <h4 class="font-bold text-base text-ink">
+                  Filling Curves and Growth Rates on Punctured Tori
+                </h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  <strong>Claire Bennett</strong> and Devon Kowalski. <em>Algebraic &amp; Geometric Topology</em>, Vol. 22 (2022), pp. 2401&ndash;2435.
+                </p>
+                <div class="pt-1 flex flex-wrap gap-2 font-mono text-xs">
+                  <a href="#pub-4-abstract" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Abstract / Notes]</a>
+                  <a href="#pub-4-journal" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[Publisher Link]</a>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 3: TEACHING (#teaching)                                          -->
+        <!-- ===================================================================== -->
+        <section id="page-teaching" class="page-view hidden space-y-6" aria-labelledby="heading-teaching">
+          <!-- Teaching Philosophy -->
+          <div class="bg-creamwarm y2k-outset p-4 sm:p-6 space-y-3">
+            <h2 id="heading-teaching" class="text-xl sm:text-2xl font-bold text-moss border-b border-limey2k pb-1.5">
+              Teaching Philosophy (No Pop-Quiz Jumpscares)
+            </h2>
+            <!-- USER EDIT: Write your broad teaching philosophy below -->
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              I like classrooms where it is okay to say &ldquo;wait, why does that equal zero?&rdquo; out loud without feeling like the room is judging you. Math often looks like a parade of inevitable rabbits pulled out of hats, so I spend plenty of time showing the wobbly guesses, awkward drawings, and false starts that come before a clean proof.
+            </p>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              Curious questions get celebrated like bonus points, and working together on a messy chalkboard beats staring silently at a screen every time.
+            </p>
+          </div>
+
+          <!-- Courses Taught (list layout with inset cards & badges) -->
+          <div class="bg-creamwarm y2k-outset p-4 sm:p-6 space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-moss font-mono border-b border-limey2k pb-1.5">
+              :: Courses Taught ::
+            </h3>
+            <!-- USER EDIT: Replace with your courses, terms, and descriptions -->
+            <ul class="space-y-3">
+              <li class="bg-cream y2k-inset p-3.5 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base text-ink">
+                    Introduction to Point-Set &amp; Geometric Topology (MATH 340)
+                  </span>
+                  <span class="font-mono text-xs bg-limey2k/30 px-2 py-0.5 border border-moss/60">Fall 2026</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  Metric and topological spaces, connectedness, compactness, homotopy, fundamental groups, and classification of surfaces.
+                </p>
+              </li>
+
+              <li class="bg-cream y2k-inset p-3.5 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base text-ink">
+                    Linear Algebra &amp; Geometric Transformations (MATH 221)
+                  </span>
+                  <span class="font-mono text-xs bg-ambery2k/35 px-2 py-0.5 border border-tangerine/70">Spring 2026</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  Vector spaces, linear maps, eigenvalues, inner products, and isometries of Euclidean and hyperbolic models.
+                </p>
+              </li>
+
+              <li class="bg-cream y2k-inset p-3.5 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base text-ink">
+                    Multivariable Calculus (MATH 115)
+                  </span>
+                  <span class="font-mono text-xs bg-limey2k/30 px-2 py-0.5 border border-moss/60">Fall 2025</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  Partial derivatives, gradients, multiple integrals, line and surface integrals, and Green&rsquo;s, Stokes&rsquo;, and Divergence theorems.
+                </p>
+              </li>
+
+              <li class="bg-cream y2k-inset p-3.5 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-sm sm:text-base text-ink">
+                    Transition to Proofs &amp; Discrete Structures (MATH 250)
+                  </span>
+                  <span class="font-mono text-xs bg-ambery2k/35 px-2 py-0.5 border border-tangerine/70">Spring 2025</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  Logic, induction, sets, relations, combinatorics, and graph theory with weekly proof-writing workshops.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Mentored Projects (2-column grid of outset cards) -->
+          <div class="bg-[#ebefe3] y2k-outset p-4 sm:p-6 space-y-4">
+            <h3 class="text-lg sm:text-xl font-bold text-ink font-mono border-b border-tangerine pb-1.5">
+              :: Mentored Projects &amp; Math Adventures ::
+            </h3>
+            <!-- USER EDIT: List undergraduate/graduate theses, REU projects, or reading courses you've mentored -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="font-mono text-xs font-bold text-moss">SENIOR THESIS &bull; 2026</div>
+                <h4 class="font-bold text-base text-ink">Farey Tessellations &amp; Continued Fractions</h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  Mentored undergraduate researcher <strong>Maya Lin</strong> on upper half-plane geodesics and arithmetic tilings.
+                </p>
+              </div>
+
+              <div class="bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="font-mono text-xs font-bold text-tangerine">SUMMER REU &bull; 2025</div>
+                <h4 class="font-bold text-base text-ink">Systole Growth on Genus-g Surfaces</h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  Co-mentored two REU students investigating upper and lower bounds on shortest closed geodesics.
+                </p>
+              </div>
+
+              <div class="bg-cream y2k-outset p-4 space-y-1.5 md:col-span-2">
+                <div class="font-mono text-xs font-bold text-moss">INDEPENDENT STUDY &bull; 2024</div>
+                <h4 class="font-bold text-base text-ink">Reading Course: Thurston&rsquo;s 3D Geometry &amp; Topology</h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  Guided graduate and advanced undergraduate reading group through hyperbolic structures and orbifolds.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 4: MATHEMATICAL ACTIVITIES (#math-activities)                    -->
+        <!-- ===================================================================== -->
+        <section id="page-math-activities" class="page-view hidden space-y-6" aria-labelledby="heading-math-activities">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-limey2k pb-2">
+            <h2 id="heading-math-activities" class="text-xl sm:text-2xl font-bold text-moss">
+              Mathematical Activities (Talks, Trips &amp; Tea)
+            </h2>
+          </div>
+
+          <!-- Prominent Link Card to Hyperbolicitea Seminar -->
+          <div class="bg-ambery2k/25 y2k-orange-outset p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="space-y-1">
+              <div class="font-pixel text-xs text-tangerine">✿ SEMINAR I RUN ✿</div>
+              <h3 class="text-lg sm:text-xl font-bold text-ink">Hyperbolicitea Seminar</h3>
+              <p class="text-xs sm:text-sm text-ink/90 max-w-2xl">
+                Jump over to the dedicated <strong>Hyperbolicitea</strong> page for the weekly schedule, tea menu, half-baked idea talks, and how to join.
+              </p>
+            </div>
+            <a
+              href="#hyperbolicitea"
+              data-route="hyperbolicitea"
+              class="y2k-nav-link y2k-outset bg-limey2k/70 hover:bg-limebright text-ink font-mono text-xs sm:text-sm font-bold px-4 py-2.5 inline-flex items-center justify-center gap-2 shrink-0"
+            >
+              <span>🍵 Visit Hyperbolicitea &raquo;</span>
+            </a>
+          </div>
+
+          <!-- Talks Given -->
+          <div class="bg-creamwarm y2k-outset p-4 sm:p-6 space-y-3">
+            <h3 class="text-lg font-bold text-ink font-mono border-b border-tangerine pb-1.5">
+              :: Talks Given ::
+            </h3>
+            <!-- USER EDIT: Add or edit your invited, contributed, and seminar talks -->
+            <ul class="space-y-2.5 text-xs sm:text-sm">
+              <li class="bg-cream y2k-inset p-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <div>
+                  <span class="font-bold text-ink">&ldquo;Pair-of-Pants Decompositions on Infinite Surfaces&rdquo;</span>
+                  <span class="text-ink/80"> &mdash; Geometry &amp; Topology Seminar, Midcoast University</span>
+                </div>
+                <span class="font-mono text-xs text-moss font-bold shrink-0">Oct 2026</span>
+              </li>
+              <li class="bg-cream y2k-inset p-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <div>
+                  <span class="font-bold text-ink">&ldquo;Coarse Geometry of Marked Curve Complexes&rdquo;</span>
+                  <span class="text-ink/80"> &mdash; Contributed Session, Joint Mathematics Meetings</span>
+                </div>
+                <span class="font-mono text-xs text-moss font-bold shrink-0">Jan 2026</span>
+              </li>
+              <li class="bg-cream y2k-inset p-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <div>
+                  <span class="font-bold text-ink">&ldquo;Systoles and Orbifold Tilings&rdquo;</span>
+                  <span class="text-ink/80"> &mdash; Colloquium Talk, Northern State College</span>
+                </div>
+                <span class="font-mono text-xs text-moss font-bold shrink-0">Apr 2025</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Conferences Attended -->
+          <div class="bg-[#ebefe3] y2k-outset p-4 sm:p-6 space-y-3">
+            <h3 class="text-lg font-bold text-ink font-mono border-b border-moss pb-1.5">
+              :: Conferences Attended ::
+            </h3>
+            <!-- USER EDIT: Add or edit conferences, workshops, and summer schools attended -->
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <li class="bg-cream y2k-outset p-3.5">
+                <div class="font-mono text-xs text-tangerine font-bold">JAN 2026</div>
+                <div class="font-bold text-ink">Joint Mathematics Meetings (JMM)</div>
+                <div class="text-ink/75 text-xs">Special sessions in geometric group theory &amp; topology.</div>
+              </li>
+              <li class="bg-cream y2k-outset p-3.5">
+                <div class="font-mono text-xs text-moss font-bold">JUN 2025</div>
+                <div class="font-bold text-ink">Workshop on Infinite-Type Surfaces &amp; Dynamics</div>
+                <div class="text-ink/75 text-xs">Problem sessions, lightning talks, and collaborative notes.</div>
+              </li>
+              <li class="bg-cream y2k-outset p-3.5">
+                <div class="font-mono text-xs text-tangerine font-bold">OCT 2024</div>
+                <div class="font-bold text-ink">AMS Sectional Meeting</div>
+                <div class="text-ink/75 text-xs">Low-dimensional topology &amp; hyperbolic geometry sessions.</div>
+              </li>
+              <li class="bg-cream y2k-outset p-3.5">
+                <div class="font-mono text-xs text-moss font-bold">JUL 2024</div>
+                <div class="font-bold text-ink">Summer School in Geometric Group Theory</div>
+                <div class="text-ink/75 text-xs">Mini-courses and problem sets on quasi-isometries.</div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 5: HYPERBOLICITEA SEMINAR (#hyperbolicitea)                     -->
+        <!-- ===================================================================== -->
+        <section id="page-hyperbolicitea" class="page-view hidden space-y-6" aria-labelledby="heading-hyperbolicitea">
+          <div class="bg-ambery2k/25 y2k-orange-outset p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <a
+                href="#math-activities"
+                data-route="math-activities"
+                class="y2k-nav-link font-mono text-xs bg-cream hover:bg-limey2k/25 text-ink px-2.5 py-1 border border-moss/60 inline-flex items-center gap-1"
+              >
+                <span>&laquo; Back to Mathematical Activities</span>
+              </a>
+              <span class="font-pixel text-xs text-tangerine bg-cream px-2.5 py-1 border border-tangerine/70">
+                🍵 HYPERBOLICITEA
+              </span>
+            </div>
+
+            <h2 id="heading-hyperbolicitea" class="text-2xl sm:text-3xl font-bold text-ink">
+              The Hyperbolicitea Seminar
+            </h2>
+
+            <!-- USER EDIT: Customize your seminar description, schedule, and tea/math format -->
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              <strong>Hyperbolicitea</strong> is the seminar I run where hyperbolic geometry, topology, and group theory meet warm mugs of tea and zero pretension. Talks can be polished theorems, weird pictures on a napkin, or &ldquo;here is a thing that only works when the moon is waxing gibbous.&rdquo;
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs sm:text-sm">
+              <div class="bg-cream y2k-inset p-3">
+                <div class="font-mono text-xs font-bold text-moss uppercase">When</div>
+                <div class="text-ink font-semibold mt-0.5">Thursdays, 4:00 PM</div>
+                <div class="text-xs text-ink/75">Kettle on at 3:45 PM sharp</div>
+              </div>
+              <div class="bg-cream y2k-inset p-3">
+                <div class="font-mono text-xs font-bold text-tangerine uppercase">Where</div>
+                <div class="text-ink font-semibold mt-0.5">Gauss Hall 308 &amp; Hybrid</div>
+                <div class="text-xs text-ink/75">Chalkboards + mug clinking</div>
+              </div>
+              <div class="bg-cream y2k-inset p-3">
+                <div class="font-mono text-xs font-bold text-moss uppercase">Vibe</div>
+                <div class="text-ink font-semibold mt-0.5">Cozy &amp; Question-Friendly</div>
+                <div class="text-xs text-ink/75">Silly analogies actively praised</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming & Recent Hyperbolicitea Talks -->
+          <div class="bg-creamwarm y2k-outset p-4 sm:p-6 space-y-3">
+            <h3 class="text-lg font-bold text-moss font-mono border-b border-limey2k pb-1.5">
+              :: Schedule &amp; Recent Steepings ::
+            </h3>
+            <!-- USER EDIT: Update upcoming and past Hyperbolicitea speakers & titles -->
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="bg-cream y2k-outset p-3.5 border-l-4 border-l-tangerine">
+                <div class="flex flex-wrap justify-between gap-1 font-mono text-xs text-tangerine font-bold">
+                  <span>UPCOMING &bull; DEC 17, 2026</span>
+                  <span>TEA: TOASTED OOLONG</span>
+                </div>
+                <div class="font-bold text-ink text-sm sm:text-base mt-1">
+                  &ldquo;Visualizing Ideal Triangles and Shear Coordinates&rdquo;
+                </div>
+                <div class="text-ink/80">Speaker: Guest Speaker / Seminar Open Session</div>
+              </div>
+
+              <div class="bg-cream y2k-inset p-3.5">
+                <div class="flex flex-wrap justify-between gap-1 font-mono text-xs text-moss font-bold">
+                  <span>PAST &bull; NOV 19, 2026</span>
+                  <span>TEA: JASMINE GREEN</span>
+                </div>
+                <div class="font-bold text-ink text-sm sm:text-base mt-1">
+                  &ldquo;What Makes a Surface &lsquo;Big&rsquo;? Ends, Lumps, and Ends Spaces&rdquo;
+                </div>
+                <div class="text-ink/80">Speaker: Claire Bennett</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- How to Join or Give a Talk -->
+          <div class="bg-[#ebefe3] y2k-outset p-4 sm:p-5 space-y-2">
+            <h3 class="text-base sm:text-lg font-bold text-ink font-mono">:: Want to Speak or Steal a Biscuit? ::</h3>
+            <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
+              Students, postdocs, faculty, and wandering guests are all welcome. Email <span class="font-mono font-semibold text-moss">c.bennett [at] math-portal.edu</span> with a tentative title and your preferred tea!
+            </p>
+          </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 6: WHIMSY! (#whimsy)                                             -->
+        <!-- ===================================================================== -->
+        <section id="page-whimsy" class="page-view hidden space-y-6" aria-labelledby="heading-whimsy">
+          <div class="bg-creamwarm y2k-outset p-4 sm:p-5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="heading-whimsy" class="text-xl sm:text-2xl font-bold text-tangerine font-pixel">
+                ✿ WHIMSY! ✿
+              </h2>
+              <span class="font-mono text-xs bg-limey2k/25 text-ink px-2.5 py-1 border border-moss/60">
+                ZERO RIGOR REQUIRED
+              </span>
+            </div>
+            <!-- USER EDIT: Customize this intro or add/edit whimsy photo + paragraph blocks below -->
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              Welcome to the department of tiny nonsense. Here are photo slots and little paragraphs about afternoon tea, moss-approved sidewalks, and stationery hoards that have no proof and need none.
+            </p>
+          </div>
+
+          <!-- Whimsy Photo + Paragraph Section 1 -->
+          <article class="bg-[#ebefe3] y2k-outset p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-5">
+              <!-- USER EDIT: Replace photo src with your own whimsy photo -->
+              <div class="bg-cream y2k-inset p-2">
+                <img
+                  src="https://placehold.co/520x360/e8b382/253022?text=WHIMSY+PHOTO+%231%0A(A+Mug+Having+A+Moment)"
+                  onerror="this.onerror=null;this.src='https://placehold.co/520x360/8fa974/253022?text=Whimsy+1+Backup';"
+                  alt="Whimsy photo slot 1 — replace with your own photo"
+                  class="w-full h-auto object-cover border border-tangerine/70"
+                />
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-2">
+              <div class="font-mono text-xs font-bold text-tangerine uppercase">Bulletin 01 // Rogue Kettle Behavior</div>
+              <h3 class="text-lg font-bold text-ink">The Mystery of the Disappearing Teaspoon</h3>
+              <p class="text-sm text-ink/90 leading-relaxed">
+                I swear there were four spoons in the breakroom drawer on Monday morning, and by Thursday afternoon only one bent survivor remained. Until proven otherwise, I am blaming a small topological wormhole connecting my desk to a very cozy squirrel burrow.
+              </p>
+            </div>
+          </article>
+
+          <!-- Whimsy Photo + Paragraph Section 2 -->
+          <article class="bg-creamwarm y2k-orange-outset p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-5 md:order-2">
+              <!-- USER EDIT: Replace photo src with your own whimsy photo -->
+              <div class="bg-cream y2k-inset p-2">
+                <img
+                  src="https://placehold.co/520x360/8fa974/253022?text=WHIMSY+PHOTO+%232%0A(Very+Important+Moss)"
+                  onerror="this.onerror=null;this.src='https://placehold.co/520x360/e8b382/253022?text=Whimsy+2+Backup';"
+                  alt="Whimsy photo slot 2 — replace with your own photo"
+                  class="w-full h-auto object-cover border border-moss/60"
+                />
+              </div>
+            </div>
+            <div class="md:col-span-7 md:order-1 space-y-2">
+              <div class="font-mono text-xs font-bold text-moss uppercase">Bulletin 02 // Pavement Botany</div>
+              <h3 class="text-lg font-bold text-ink">Sidewalk Moss Acting Like It Owns the Place</h3>
+              <p class="text-sm text-ink/90 leading-relaxed">
+                A patch of bright green moss squeezing between two gray sidewalk slabs will always earn my respect. It has no commute, no grading pile, and no opinions on spectral sequences—just soft vibes and damp shade.
+              </p>
+            </div>
+          </article>
+
+          <!-- Whimsy Photo + Paragraph Section 3 -->
+          <article class="bg-[#ebefe3] y2k-outset p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-5">
+              <!-- USER EDIT: Replace photo src with your own whimsy photo -->
+              <div class="bg-cream y2k-inset p-2">
+                <img
+                  src="https://placehold.co/520x360/d47c45/fbf8f1?text=WHIMSY+PHOTO+%233%0A(Stickers+Waiting+For+Destiny)"
+                  onerror="this.onerror=null;this.src='https://placehold.co/520x360/8fa974/253022?text=Whimsy+3+Backup';"
+                  alt="Whimsy photo slot 3 — replace with your own photo"
+                  class="w-full h-auto object-cover border border-tangerine/70"
+                />
+              </div>
+            </div>
+            <div class="md:col-span-7 space-y-2">
+              <div class="font-mono text-xs font-bold text-tangerine uppercase">Bulletin 03 // Stationery Hoard</div>
+              <h3 class="text-lg font-bold text-ink">&ldquo;I&rsquo;m Saving This Sticker for Something Special&rdquo;</h3>
+              <p class="text-sm text-ink/90 leading-relaxed">
+                Famous last words of every person with a pencil case full of frogs, stars, and tiny geometric shapes. One day I will stick them onto a folder that truly deserves the honor. Today is apparently not that day, and that is fine.
+              </p>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Clean Single Bottom Portal Status Footer (no footnotes) -->
+    <footer class="bg-moss text-creamwarm px-4 py-3 border-t border-mossdark flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono">
+      <div>
+        &copy; <span id="current-year">2026</span> Dr. Claire Bennett &bull; Muted Sage &amp; Apricot 2000s Edition
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#about" data-route="about" class="y2k-nav-link hover:text-ambery2k underline">About</a>
+        <a href="#research" data-route="research" class="y2k-nav-link hover:text-ambery2k underline">Research</a>
+        <a href="#teaching" data-route="teaching" class="y2k-nav-link hover:text-ambery2k underline">Teaching</a>
+        <a href="#math-activities" data-route="math-activities" class="y2k-nav-link hover:text-ambery2k underline">Math Activities</a>
+        <a href="#hyperbolicitea" data-route="hyperbolicitea" class="y2k-nav-link hover:text-ambery2k underline">Hyperbolicitea</a>
+        <a href="#whimsy" data-route="whimsy" class="y2k-nav-link hover:text-ambery2k underline">Whimsy!</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Client-Side Routing, Filtering & Interactive Helpers -->
+  <script>
+    (function () {
+      const VALID_ROUTES = [
+        'about',
+        'research',
+        'teaching',
+        'math-activities',
+        'hyperbolicitea',
+        'whimsy'
+      ];
+
+      const ROUTE_PATHS = {
+        'about': '~/about',
+        'research': '~/research',
+        'teaching': '~/teaching',
+        'math-activities': '~/math_activities',
+        'hyperbolicitea': '~/math_activities/hyperbolicitea',
+        'whimsy': '~/whimsy!'
+      };
+
+      const bannerEl = document.getElementById('status-banner');
+      const bannerTextEl = document.getElementById('status-banner-text');
+      const dismissBannerBtn = document.getElementById('dismiss-banner');
+      const sidebarEl = document.getElementById('sidebar-nav');
+      const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+      const breadcrumbEl = document.getElementById('breadcrumb-path');
+
+      function showStatusMessage(msg) {
+        if (!bannerEl || !bannerTextEl) return;
+        bannerTextEl.textContent = msg;
+        bannerEl.classList.remove('hidden');
+      }
+
+      function hideStatusMessage() {
+        if (!bannerEl) return;
+        bannerEl.classList.add('hidden');
+      }
+
+      if (dismissBannerBtn) {
+        dismissBannerBtn.addEventListener('click', hideStatusMessage);
+      }
+
+      /**
+       * Resolves a hash string (e.g. "#hyperbolicitea") to a valid route key.
+       * Defaults to "about" when empty or unrecognized.
+       */
+      function getRouteFromHash() {
+        const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+        return VALID_ROUTES.includes(raw) ? raw : 'about';
+      }
+
+      /**
+       * Switches visible page section, updates active navigation states,
+       * updates the path breadcrumb, and optionally updates the URL hash.
+       */
+      function navigateTo(route, updateHash = true) {
+        const targetRoute = VALID_ROUTES.includes(route) ? route : 'about';
+
+        document.querySelectorAll('.page-view').forEach((section) => {
+          const isTarget = section.id === `page-${targetRoute}`;
+          section.classList.toggle('hidden', !isTarget);
+        });
+
+        document.querySelectorAll('[data-route]').forEach((link) => {
+          const linkRoute = link.getAttribute('data-route');
+          const isActive = linkRoute === targetRoute;
+          link.classList.toggle('is-active', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        if (breadcrumbEl) {
+          breadcrumbEl.textContent = ROUTE_PATHS[targetRoute] || `~/${targetRoute}`;
+        }
+
+        if (updateHash && window.location.hash !== `#${targetRoute}`) {
+          try {
+            window.history.pushState({ route: targetRoute }, '', `#${targetRoute}`);
+          } catch (_) {
+            window.location.hash = targetRoute;
+          }
+        }
+
+        if (window.innerWidth < 768 && sidebarEl && mobileMenuBtn) {
+          sidebarEl.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.textContent = 'MENU [+]';
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.addEventListener('click', (event) => {
+        const routeTrigger = event.target.closest('[data-route]');
+        if (routeTrigger) {
+          event.preventDefault();
+          const route = routeTrigger.getAttribute('data-route');
+          navigateTo(route, true);
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        navigateTo(getRouteFromHash(), false);
+      });
+
+      window.addEventListener('popstate', () => {
+        navigateTo(getRouteFromHash(), false);
+      });
+
+      if (mobileMenuBtn && sidebarEl) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isCurrentlyHidden = sidebarEl.classList.contains('hidden');
+          sidebarEl.classList.toggle('hidden', !isCurrentlyHidden);
+          mobileMenuBtn.setAttribute('aria-expanded', String(isCurrentlyHidden));
+          mobileMenuBtn.textContent = isCurrentlyHidden ? 'MENU [-]' : 'MENU [+]';
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768 && sidebarEl && mobileMenuBtn) {
+          sidebarEl.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.textContent = 'MENU [+]';
+        }
+      });
+
+      const filterButtons = document.querySelectorAll('.pub-filter-btn');
+      const pubItems = document.querySelectorAll('.pub-item');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-pub-filter');
+
+          filterButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-ambery2k/75', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('bg-cream', !active);
+          });
+
+          pubItems.forEach((item) => {
+            const type = item.getAttribute('data-pub-type');
+            const show = filter === 'all' || type === filter;
+            item.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      const cvLink = document.getElementById('cv-download-link');
+      if (cvLink && cvLink.getAttribute('href') === '#cv-placeholder') {
+        cvLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          showStatusMessage(
+            'CV link placeholder: update #cv-download-link href in the HTML to your CV PDF (e.g., "cv.pdf").'
+          );
+        });
+      }
+
+      document.querySelectorAll('.demo-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showStatusMessage(
+            'Edit this link href in #page-research to point directly to your arXiv abstract, PDF, or journal page.'
+          );
+        });
+      });
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      navigateTo(getRouteFromHash(), false);
+    })();
+  </script>
+</body>
+</html>
