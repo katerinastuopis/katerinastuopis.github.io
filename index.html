@@ -363,7 +363,7 @@
               <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div class="bg-cream y2k-inset p-3">
                   <dt class="font-mono text-xs uppercase text-moss font-bold">Email</dt>
-                  <dd id="user-email" class="font-mono text-ink mt-0.5 break-all">stuopis k [at] bc [dot] edu</dd>
+                  <dd id="user-email" class="font-mono text-ink mt-0.5 break-all">stuopisk [at] bc [dot] edu</dd>
                 </div>
                 <div class="bg-cream y2k-inset p-3">
                   <dt class="font-mono text-xs uppercase text-moss font-bold">Office</dt>
@@ -407,16 +407,16 @@
         <!-- ===================================================================== -->
         <section id="page-research" class="page-view hidden space-y-6" aria-labelledby="heading-research">
           <!-- Research Interests Overview -->
-          <div class="bg-creamwarm y2k-outset p-4 sm:p-6 space-y-4">
+          <!--<div class="bg-creamwarm y2k-outset p-4 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-limey2k pb-2">
-              <h2 id="heading-research" class="text-xl sm:text-2xl font-bold text-moss">Research Interests (Serious-ish)</h2>
+              <h2 id="heading-research" class="text-xl sm:text-2xl font-bold text-moss">Research Interests</h2>
               <span class="font-mono text-xs bg-limey2k/25 px-2.5 py-1 border border-moss/60 text-ink font-bold">
                 MSC: 57K / 20F67 / 53C
               </span>
             </div>
 
             <!-- USER EDIT: Write your research interests overview here -->
-            <p class="text-sm sm:text-base text-ink leading-relaxed">
+            <!--<p class="text-sm sm:text-base text-ink leading-relaxed">
               I study negatively curved spaces, surfaces that keep going and going like an enthusiastic hedge maze, and groups acting geometrically on hyperbolic spaces. Mostly I ask: if you only know tiny local facts about a shape or a group, what big global weirdness is guaranteed to show up?
             </p>
 
@@ -440,7 +440,7 @@
                 </p>
               </div>
             </div>
-          </div>
+          </div>-->
 
           <!-- Publications Section -->
           <div class="bg-[#ebefe3] y2k-outset p-4 sm:p-6 space-y-4">
@@ -450,58 +450,60 @@
               <!-- Filter buttons for publications -->
               <div class="flex flex-wrap gap-1.5 font-mono text-xs" role="group" aria-label="Filter publications by type">
                 <button type="button" data-pub-filter="all" class="pub-filter-btn px-2.5 py-1 bg-ambery2k/75 text-ink font-bold border border-ink/60 cursor-pointer">
-                  All (4)
+                  All
                 </button>
-                <button type="button" data-pub-filter="journal" class="pub-filter-btn px-2.5 py-1 bg-cream hover:bg-ambery2k/35 text-ink border border-moss/60 cursor-pointer">
-                  Journal
+                <button type="button" data-pub-filter="published" class="pub-filter-btn px-2.5 py-1 bg-cream hover:bg-ambery2k/35 text-ink border border-moss/60 cursor-pointer">
+                  Published
                 </button>
                 <button type="button" data-pub-filter="preprint" class="pub-filter-btn px-2.5 py-1 bg-cream hover:bg-ambery2k/35 text-ink border border-moss/60 cursor-pointer">
-                  Preprint
+                  Submitted
+                </button>
+                 <button type="button" data-pub-filter="preparing" class="pub-filter-btn px-2.5 py-1 bg-cream hover:bg-ambery2k/35 text-ink border border-moss/60 cursor-pointer">
+                  In Preparation
                 </button>
               </div>
             </div>
 
             <!-- USER EDIT: Update, add, or remove publication items below -->
             <ol id="publications-list" class="space-y-3">
-              <li data-pub-type="journal" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-bold bg-limey2k/30 text-moss px-2 py-0.5 border border-moss/40">
-                    2026 &bull; JOURNAL ARTICLE
-                  </span>
-                  <span class="font-mono text-xs text-tangerine font-semibold">arXiv:2504.01234</span>
-                </div>
-                <h4 class="font-bold text-base text-ink">
-                  Geodesic Pair-of-Pants Bounds on Infinite-Type Hyperbolic Surfaces
-                </h4>
-                <p class="text-xs sm:text-sm text-ink/85">
-                  <strong>Claire Bennett</strong> and Jordan Patel. <em>Journal of Topology &amp; Geometry</em>, Vol. 19 (2026), pp. 112&ndash;148.
-                </p>
-                <div class="pt-1 flex flex-wrap gap-2 font-mono text-xs">
-                  <a href="#pub-1-abstract" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Abstract / Notes]</a>
-                  <a href="#pub-1-arxiv" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[arXiv Link]</a>
-                </div>
-              </li>
-
-              <li data-pub-type="preprint" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+              
+              <li data-pub-type="published" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="font-mono text-xs font-bold bg-ambery2k/35 text-ink px-2 py-0.5 border border-tangerine/60">
-                    2026 &bull; PREPRINT
+                    2026 &bull; TOPOLOGY
                   </span>
-                  <span class="font-mono text-xs text-tangerine font-semibold">arXiv:2601.08910</span>
+                  <span class="font-mono text-xs text-tangerine font-semibold">arXiv:2405.00500</span>
                 </div>
                 <h4 class="font-bold text-base text-ink">
-                  Coarse Geometry of Curve Complexes with Marked Boundary Components
-                </h4>
+                Cubiquitous Lattices and Branched Covers bounding rational balls                </h4>
                 <p class="text-xs sm:text-sm text-ink/85">
-                  <strong>Claire Bennett</strong>, Samira Haddad, and Tomas Lindqvist. <em>Submitted</em> (2026).
+                Joint with Erica Choi, Nur Saglam, Jonathan Simone, and Hugo Zhou. <em>Journal of Knot Theory and Its Ramifications</em>, (2026), 19 pp.
                 </p>
                 <div class="pt-1 flex flex-wrap gap-2 font-mono text-xs">
-                  <a href="#pub-2-abstract" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Abstract / Notes]</a>
-                  <a href="#pub-2-arxiv" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[arXiv Link]</a>
+                  <!--<a href="#pub-2-abstract" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Abstract / Notes]</a>-->
+                  <a href="https://arxiv.org/abs/2405.00500" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[arXiv Link]</a>
+                </div>
+              </li>
+              <li data-pub-type="published" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-limey2k/30 text-moss px-2 py-0.5 border border-moss/40">
+                    2025 &bull; GGT
+                  </span>
+                  <span class="font-mono text-xs text-tangerine font-semibold">arXiv:2406.187744</span>
+                </div>
+                <h4 class="font-bold text-base text-ink">
+                Finite-State Machines for Horospheres in Hyperbolic Right-Angled Coxeter Groups                </h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  Joint with Noah Jillson, Daniel Levitin, Pramana Saldin, Qianruixi Wang, and Kaicheng Xue. <em>Geometriae Dedicata</em>,(2025), 51 pp. 
+                </p>
+                <div class="pt-1 flex flex-wrap gap-2 font-mono text-xs">
+                  <a href="https://github.com/dnlevitin/horospheres" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Github Repository]</a>
+                  <a href="https://arxiv.org/abs/2406.18774" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[arXiv Link]</a>
                 </div>
               </li>
 
-              <li data-pub-type="journal" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+
+         <!--     <li data-pub-type="journal" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="font-mono text-xs font-bold bg-limey2k/30 text-moss px-2 py-0.5 border border-moss/40">
                     2024 &bull; JOURNAL ARTICLE
@@ -537,7 +539,7 @@
                   <a href="#pub-4-abstract" class="demo-link px-2 py-0.5 bg-creamwarm border border-moss/60 hover:bg-limey2k/25">[Abstract / Notes]</a>
                   <a href="#pub-4-journal" class="demo-link px-2 py-0.5 bg-creamwarm border border-tangerine/70 hover:bg-ambery2k/30">[Publisher Link]</a>
                 </div>
-              </li>
+              </li>-->
             </ol>
           </div>
         </section>
