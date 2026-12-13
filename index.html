@@ -738,7 +738,7 @@
 
             <!-- USER EDIT: Customize your seminar description, schedule, and tea/math format -->
            <p class="text-sm sm:text-base text-ink leading-relaxed">
-              Hyperbolicitea is a graduate student seminar focusing on topics in and around hyperbolic geometry. Expect talks ranging from student research to debates about which shape is "best", and expect cookies ranging from gingersnaps to oreos. 
+              HyperboliciTea is a graduate student seminar focusing on topics in and around hyperbolic geometry. Expect talks ranging from student research to debates about which shape is "best", and expect cookies ranging from gingersnaps to oreos. Most talks are given by BC graduate students with occasional talks by visiting speakers.
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm">
               <div class="bg-cream y2k-inset p-3">
@@ -753,12 +753,73 @@
               </div>-->
               <div class="bg-cream y2k-inset p-3">
                 <div class="font-mono text-xs font-bold text-moss uppercase">Organizers</div>
-                <div class="text-ink font-semibold mt-0.5">Jordi Andres Martinez Alvarez and Katerina Stuopis</div>
+                <div class="text-ink font-semibold mt-0.5">Jordi Martinez and Katerina Stuopis</div>
                 <div class="text-xs text-ink/75">Reach out with any questions or if you want to give a talk!</div>
               </div>
             </div>
           </div>
+<div class="bg-[#ebefe3] y2k-outset p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-tangerine pb-2">
+              <h3 class="text-lg sm:text-xl font-bold text-ink font-mono">:: Talks ::</h3>
 
+              <!-- Filter buttons for publications -->
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs" role="group" aria-label="Filter talks by type">
+                <button type="button" data-pub-filter="upcoming" class="pub-filter-btn px-2.5 py-1 bg-ambery2k/75 text-ink font-bold border border-ink/60 cursor-pointer">
+                  Upcoming
+                </button>
+                <button type="button" data-pub-filter="past" class="pub-filter-btn px-2.5 py-1 bg-cream hover:bg-ambery2k/35 text-ink border border-moss/60 cursor-pointer">
+                  Past
+                </button>
+              </div>
+            </div>
+
+            <!-- USER EDIT: Update, add, or remove publication items below -->
+            <ol id="hyperbolicitea-list" class="space-y-3">
+              
+              <li data-pub-type="past" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-ambery2k/35 text-ink px-2 py-0.5 border border-tangerine/60">
+                    12.8.26
+                  </span>
+                </div>
+                <h4 class="font-bold text-base text-ink">
+                Stars! at Infinity!                </h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                <strong>Katerina Stuopis</strong>
+                </p>
+                <p>
+                  Have you ever found that the visual boundary has too many points? Come lear about stars in the boundary of metric spaces and how they can give us some more structure. We will also see a dynamical proof that a finitely generated group has 0,1,2, or &infin ends.
+                </p>
+              </li>
+              <li data-pub-type="past" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-limey2k/30 text-moss px-2 py-0.5 border border-moss/40">
+                    11.9.26
+                  </span>
+                </div>
+                <h4 class="font-bold text-base text-ink">
+                Normal closures of elements in acylindrically hyperbolic groups </h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                  <strong>
+                    Rylee Winters
+                  </strong> 
+                </p>
+              </li>
+              <li data-pub-type="past" class="pub-item bg-cream y2k-outset p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold bg-ambery2k/35 text-ink px-2 py-0.5 border border-tangerine/60">
+                    11.2.26
+                  </span>
+                </div>
+                <h4 class="font-bold text-base text-ink">
+                Smoothing crossings to get volumes of data: A gentle overview of the volume conjecture                </h4>
+                <p class="text-xs sm:text-sm text-ink/85">
+                <strong>Arijit Paul</strong>
+                </p>
+              </li>
+
+            </ol>
+          </div>
           <!-- Upcoming & Recent Hyperbolicitea Talks -->
         <!--  <div class="bg-creamwarm y2k-outset p-4 sm:p-6 space-y-3">
             <h3 class="text-lg font-bold text-moss font-mono border-b border-limey2k pb-1.5">
